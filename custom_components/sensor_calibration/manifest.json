@@ -1,11 +1,11 @@
 {
   "domain": "sensor_calibration",
   "name": "Universal Sensor Calibration",
-  "version": "1.0.0",
-  "documentation": "https://github.com/Teddy-Moeller/universal-sensor-calibration",
-  "dependencies": [],
   "codeowners": ["@Teddy-Moeller"],
+  "dependencies": [],
+  "documentation": "https://github.com/Teddy-Moeller/universal-sensor-calibration",
+  "iot_class": "local_push",
   "issue_tracker": "https://github.com/Teddy-Moeller/universal-sensor-calibration/issues",
   "requirements": [],
-  "iot_class": "local_push"
+  "version": "1.0.0"
 }
