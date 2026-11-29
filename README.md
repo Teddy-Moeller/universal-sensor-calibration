@@ -2,7 +2,7 @@
 
 A custom Home Assistant integration that applies calibration only to selected sensor entities without creating duplicate entities. This integration provides an in-place calibration layer for your selected sensors, correcting their values while preserving the original entity structure.
 
-### About Certification
+#### About Certification
 Universal Sensor Calibration applies user-supplied calibration data to sensor values in Home Assistant.
 
 It does not issue certificates, provide traceability, perform accredited laboratory measurements, provide ISO 17025 compliance, satisfy auditors, impress regulatory authorities, or magically transform hobby sensors into laboratory instruments.
