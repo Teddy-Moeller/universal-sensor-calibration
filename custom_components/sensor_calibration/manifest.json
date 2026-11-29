@@ -1,5 +1,5 @@
 {
-  "domain": "sensor_calibration",
+  "domain": "universal_sensor_calibration",
   "name": "Universal Sensor Calibration",
   "codeowners": ["@Teddy-Moeller"],
   "config_flow": true,
