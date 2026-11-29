@@ -1,6 +1,6 @@
 # Universal Sensor Calibration
 
-A custom Home Assistant integration that applies calibration only to selected sensor entities without creating duplicate entities.
+A custom Home Assistant integration that applies calibration only to selected sensor entities without creating duplicate entities. This integration provides an in-place calibration layer for your selected sensors, correcting their values while preserving the original entity structure.
 
 ## Features
 
@@ -19,6 +19,12 @@ A custom Home Assistant integration that applies calibration only to selected se
 
 - Home Assistant
 - Access to the `custom_components` folder
+
+## Warning
+
+High-frequency sensor updates on resource-constrained systems may cause a growing processing backlog. This can lead to a memory-leak-like situation.
+
+Even a Raspberry Pi 4B can handle a large number of sensors. Actual performance depends primarily on update frequency and overall system load.
 
 ## Installation
 
@@ -90,7 +96,7 @@ Multi-point interpolation calibration
 
 ## v0.4.0
 
-First Public Release (HACS)
+First Public Release (Home Assistant Marketplace)
 
 # Attribution
 
