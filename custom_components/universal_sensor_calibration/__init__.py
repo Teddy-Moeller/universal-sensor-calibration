@@ -18,17 +18,21 @@ async def async_setup(hass, config):
         "calibration.yaml"
     )
     
-    def load_calibrations():
-        with open(calibration_file, "r") as f:
-            return yaml.safe_load(f) or {}
-    
-    calibrations = await hass.async_add_executor_job(
-        load_calibrations
-    )
+        def load_calibrations():
+            if not os.path.exists(calibration_file):
+                _LOGGER.warning(
+                    "calibration.yaml not found. Using empty calibrations."
+                )
+                return {}
+        
+            with open(calibration_file, "r", encoding="utf-8") as f:
+                return yaml.safe_load(f) or {}
+        
+        calibrations = await hass.async_add_executor_job(
+            load_calibrations
+        )
 
-    _LOGGER.info("calibration.yaml loaded.")
-
-    async def state_changed(event):
+_LOGGER.info("calibration.yaml loaded.")    async def state_changed(event):
 
         entity_id = event.data.get("entity_id")
         new_state = event.data.get("new_state")
@@ -38,7 +42,7 @@ async def async_setup(hass, config):
 
         attrs = dict(new_state.attributes)
 
-        if attrs.get("calibrated_by") == "sensor_calibration":
+        if attrs.get("calibrated_by") == "universal_sensor_calibration":
             return
 
         calibration = calibrations.get(entity_id, [])
@@ -67,7 +71,7 @@ async def async_setup(hass, config):
                 
                 adjusted = round(value + offset, 2)
     
-                attrs["calibrated_by"] = "sensor_calibration"
+                attrs["calibrated_by"] = "universal_sensor_calibration"
     
                 hass.states.async_set(
                     entity_id,
@@ -182,7 +186,7 @@ async def async_setup(hass, config):
                 2
             )
 
-            attrs["calibrated_by"] = "sensor_calibration"
+            attrs["calibrated_by"] = "universal_sensor_calibration"
 
             hass.states.async_set(
                 entity_id,
@@ -207,14 +211,22 @@ async def async_setup(hass, config):
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.components.persistent_notification import async_create
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: ConfigEntry,    
 ) -> bool:
     """Set up a config entry."""
 
+    async_create(
+        hass,
+        "Universal Sensor Calibration has been installed successfully!",
+        title="Universal Sensor Calibration",
+        notification_id="universal_sensor_calibration_setup",
+    )
+    
     from pathlib import Path
 
     yaml_path = Path(__file__).parent / "calibration.yaml"
