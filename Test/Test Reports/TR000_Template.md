@@ -9,7 +9,6 @@
 ## Tester:
 ## Date:
 ## USC Version:
-## 
 
 # Test Report ID: TR000
 ## Related Test Case(s):
@@ -18,6 +17,3 @@
 ### TC00C (Pass or Fail)
 
 # Purpose
-Verify that multipoint interpolation correctly scales
-sensor readings between calibration points.
-
