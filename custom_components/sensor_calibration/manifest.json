@@ -2,7 +2,7 @@
   "domain": "sensor_calibration",
   "name": "Universal Sensor Calibration",
   "version": "1.0.0",
-  "documentation": "https://github.com/YourUserName/universal-sensor-calibration",
+  "documentation": "https://github.com/Teddy-Moeller/universal-sensor-calibration",
   "dependencies": [],
   "codeowners": ["@Teddy-Moeller"],
   "requirements": [],
