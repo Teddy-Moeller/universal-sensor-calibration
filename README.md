@@ -1,6 +1,7 @@
 <img width="150" height="150" alt="image" src="https://github.com/Teddy-Moeller/universal-sensor-calibration/blob/main/custom_components/sensor_calibration/brand/icon.png" />
 
 # Universal Sensor Calibration
+<sub><i> version 2026-11-1</i></sub>
 
 A custom Home Assistant integration that applies calibration only to selected sensor entities without creating duplicate entities. This integration provides an in-place calibration layer for your selected sensors, correcting their values while preserving the original entity structure.
 
