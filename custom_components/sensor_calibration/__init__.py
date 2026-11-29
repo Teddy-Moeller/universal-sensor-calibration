@@ -3,11 +3,9 @@ import os
 import yaml
 
 from homeassistant.helpers.event import async_track_state_change_event
+from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
-
-DOMAIN = "sensor_calibration"
-
 
 async def async_setup(hass, config):
 
@@ -205,4 +203,31 @@ async def async_setup(hass, config):
         len(calibrations),
     )
 
+    return True
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
+
+
+async def async_setup(
+    hass: HomeAssistant,
+    config: dict,
+) -> bool:
+    """Set up the integration."""
+    return True
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+) -> bool:
+    """Set up a config entry."""
+    return True
+
+
+async def async_unload_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+) -> bool:
+    """Unload a config entry."""
     return True
