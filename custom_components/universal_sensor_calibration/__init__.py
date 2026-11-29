@@ -209,25 +209,39 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
 
-async def async_setup(
-    hass: HomeAssistant,
-    config: dict,
-) -> bool:
-    """Set up the integration."""
-    return True
-
-
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
 ) -> bool:
     """Set up a config entry."""
-    return True
 
+    from pathlib import Path
 
-async def async_unload_entry(
-    hass: HomeAssistant,
-    entry: ConfigEntry,
-) -> bool:
-    """Unload a config entry."""
+    yaml_path = Path(__file__).parent / "calibration.yaml"
+
+    default_content = """# Universal Sensor Calibration
+#
+# Format:
+# sensor.entity_id:
+#  - measured: value
+#    reference: value
+#
+# Example:
+#
+# sensor.bedroom_humidity:
+#  - measured: 43.1
+#    reference: 42.3
+#
+# sensor.outdoor_temperature:
+#  - measured: 24.5
+#    reference: 25.7
+"""
+
+    if not yaml_path.exists():
+        await hass.async_add_executor_job(
+            yaml_path.write_text,
+            default_content,
+            encoding="utf-8",
+        )
+
     return True
