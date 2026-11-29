@@ -1,4 +1,4 @@
-<img width="150" height="150" alt="image" src="https://github.com/Teddy-Moeller/universal-sensor-calibration/blob/main/custom_components/sensor_calibration/brand/logo.png" />
+<img width="150" height="150" alt="image" src="https://github.com/Teddy-Moeller/universal-sensor-calibration/blob/main/custom_components/sensor_calibration/brand/icon.png" />
 
 # Universal Sensor Calibration
 
